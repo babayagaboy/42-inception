@@ -1,0 +1,39 @@
+services:
+  mariadb:
+    container_name: mariadb
+    image: mariadb:inception
+    pull_policy: build
+    build: ./requirements/mariadb
+    restart: always
+
+    env_file:
+      - .env
+
+    secrets:
+      - db_password
+      - db_root_password
+
+    volumes:
+      - mariadb_data:/var/lib/mysql
+
+    networks:
+      - inception
+
+networks:
+  inception:
+    driver: bridge
+
+volumes:
+  mariadb_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${DATA_PATH}/mariadb
+
+secrets:
+  db_password:
+    file: ../secrets/db_password.txt
+
+  db_root_password:
+    file: ../secrets/db_root_password.txt
