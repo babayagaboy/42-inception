@@ -1,0 +1,4 @@
+secrets/*
+srcs/.env
+*.key
+*.pem
